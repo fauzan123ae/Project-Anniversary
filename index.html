@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Sweet Pink Keepsake ✨</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Quicksand:wght@400..700&family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+
+    <!-- App Styles -->
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 md:p-8 selection:bg-pink-200 select-none relative">
+
+    <!-- Background Particle Canvas -->
+    <canvas id="bgCanvas" class="fixed top-0 left-0 w-full h-full -z-10 pointer-events-none opacity-70"></canvas>
+
+    <!-- Decorative Cloud -->
+    <div class="fixed top-12 left-10 w-24 h-16 pointer-events-none animate-gentle opacity-40 hidden md:block">
+        <svg viewBox="0 0 100 60" fill="#ffffff">
+            <path d="M 20 40 a 20 20 0 0 1 20 -20 a 22 22 0 0 1 40 5 a 15 15 0 0 1 10 15 a 10 10 0 0 1 -10 10 L 20 50 a 10 10 0 0 1 0 -10 z" />
+            <circle cx="35" cy="38" r="3" fill="#ffb6c1" />
+            <circle cx="65" cy="38" r="3" fill="#ffb6c1" />
+        </svg>
+    </div>
+
+    <!-- App Container -->
+    <div id="appContainer" class="w-full min-h-[92vh] max-w-7xl bg-white/60 backdrop-blur-xl border-4 border-pink-100 rounded-[2.5rem] shadow-[0_20px_50px_rgba(244,114,182,0.15)] p-6 md:p-12 flex flex-col justify-between relative overflow-hidden transition-all duration-500">
+        
+        <!-- Top accent bar -->
+        <div class="absolute top-0 left-0 w-full h-3 bg-gradient-to-r from-pink-300 via-rose-300 to-amber-200"></div>
+
+        <!-- Pages are injected here via JS modules -->
+        <div id="viewCover"    class="anim-pop"></div>
+        <div id="viewGameGate" class="hidden anim-pop"></div>
+        <div id="viewMenu"     class="hidden anim-wobble-up"></div>
+        <div id="viewStory"    class="hidden anim-swivel"></div>
+        <div id="viewPolaroid" class="hidden anim-pop"></div>
+        <div id="viewGallery"  class="hidden anim-wobble-up"></div>
+        <div id="viewBucket"   class="hidden anim-swivel"></div>
+        <div id="viewMusic"    class="hidden anim-pop"></div>
+    </div>
+
+    <!-- YouTube IFrame API (async, tidak blokir load) -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+
+    <!-- JS Modules (load order matters) -->
+    <script src="js/config.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/helpers.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/pages/cover.js"></script>
+    <script src="js/pages/gamegate.js"></script>
+    <script src="js/pages/menu.js"></script>
+    <script src="js/pages/story.js"></script>
+    <script src="js/pages/polaroid.js"></script>
+    <script src="js/pages/gallery.js"></script>
+    <script src="js/pages/bucket.js"></script>
+    <script src="js/pages/music.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

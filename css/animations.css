@@ -1,0 +1,93 @@
+/* ============================================================
+   animations.css
+   Semua @keyframes dan class animasi untuk proyek ini.
+   Dipisahkan agar mudah ditambah/diedit tanpa menyentuh komponen.
+   ============================================================ */
+
+/* --- UTILITY FONTS --- */
+body          { font-family: 'Quicksand', sans-serif; background: linear-gradient(135deg, #fff0f5 0%, #ffe4e1 50%, #ffd1dc 100%); overflow-x: hidden; }
+.font-cute        { font-family: 'Fredoka', sans-serif; }
+.font-handwritten { font-family: 'Caveat', cursive; }
+
+/* --- AMBIENT / DECORATIVE --- */
+@keyframes gentleFloat {
+    0%   { transform: translateY(0px) rotate(0deg); }
+    50%  { transform: translateY(-8px) rotate(2deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+}
+.animate-gentle { animation: gentleFloat 5s ease-in-out infinite; }
+
+@keyframes microWiggle {
+    0%, 100% { transform: rotate(-3deg); }
+    50%       { transform: rotate(3deg); }
+}
+.animate-wiggle { animation: microWiggle 2.5s ease-in-out infinite; }
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.15); }
+}
+.animate-love-beat { animation: heartbeat 1.2s infinite ease-in-out; }
+
+/* --- PHOTO ENTRY --- */
+@keyframes springIn {
+    0%   { opacity: 0; transform: scale(0.4) rotate(-15deg); }
+    70%  { transform: scale(1.1) rotate(5deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+.animate-spring-photo { animation: springIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+
+/* --- PAGE TRANSITIONS --- */
+@keyframes elasticPop {
+    from { opacity: 0; transform: scale(0.3) rotate(-10deg); }
+    to   { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+.anim-pop { animation: elasticPop 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+
+@keyframes swivelFade {
+    from { opacity: 0; transform: rotateY(-90deg) translateY(30px); }
+    to   { opacity: 1; transform: rotateY(0deg) translateY(0); }
+}
+.anim-swivel { animation: swivelFade 0.7s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+
+@keyframes wobbleUp {
+    0%   { opacity: 0; transform: translateY(100px) scale(0.8); }
+    60%  { opacity: 0.8; transform: translateY(-10px) scale(1.05); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.anim-wobble-up { animation: wobbleUp 0.8s cubic-bezier(0.68, -0.6, 0.32, 1.6) forwards; }
+
+/* --- TEXT TRANSITIONS (Canva-style) --- */
+@keyframes textSlideUp {
+    0%   { opacity: 0; transform: translateY(20px); filter: blur(2px); }
+    100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+.anim-txt-slide { animation: textSlideUp 0.8s cubic-bezier(0.215, 0.61, 0.355, 1) both; }
+
+@keyframes textTumble {
+    0%   { opacity: 0; transform: translateY(-40px) rotate(-15deg) scale(0.8); }
+    70%  { transform: translateY(5px) rotate(3deg) scale(1.05); }
+    100% { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+}
+.anim-txt-tumble { animation: textTumble 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275) both; }
+
+/* --- PHOTO ENTRANCE (Canva-style) --- */
+@keyframes photoRise {
+    0%   { opacity: 0; transform: translateY(60px) scale(0.9) rotate(-3deg); filter: blur(4px); }
+    100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); filter: blur(0); }
+}
+.anim-photo-rise { animation: photoRise 1s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+@keyframes photoDrift {
+    0%   { opacity: 0; transform: translateX(-40px) rotate(-8deg); }
+    100% { opacity: 1; transform: translateX(0) rotate(-2deg); }
+}
+.anim-photo-drift { animation: photoDrift 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+
+/* --- VINYL DISK --- */
+@keyframes spinVinyl {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+.spinning { animation: spinVinyl 12s linear infinite; }
+.paused   { animation-play-state: paused; }
